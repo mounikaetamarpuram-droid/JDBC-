@@ -1,0 +1,50 @@
+package java1;
+
+import java.sql.Connection;
+import java.sql.DriverManager;
+import java.sql.ResultSet;
+import java.sql.Statement;
+
+public class Java1 {
+
+    public static void main(String[] args) {
+
+        String url = "jdbc:mysql://localhost:3306/mysql";
+        String user = "root";
+        String pass = "admin";
+
+        try {
+            // Load driver
+            Class.forName("com.mysql.cj.jdbc.Driver");
+
+            // Create connection
+            Connection con = DriverManager.getConnection(url, user, pass);
+            System.out.println("Database Connected");
+
+            // SQL query
+            String sql = "SELECT s_id, s_name, s_email FROM student";
+
+            // Execute query
+            Statement st = con.createStatement();
+            ResultSet rs = st.executeQuery(sql);
+
+            System.out.println("ID\tName\tEmail");
+            System.out.println("----------------------------");
+
+            // Read data
+            while (rs.next()) {
+                int id = rs.getInt("s_id");
+                String name = rs.getString("s_name");
+                String email = rs.getString("s_email");
+
+                System.out.println(id + "\t" + name + "\t" + email);
+            }
+
+            // Close connection
+            con.close();
+
+        } catch (Exception e) {
+            e.printStackTrace();
+        }
+    }
+}
